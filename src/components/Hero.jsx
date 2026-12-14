@@ -27,7 +27,7 @@ export default function Hero() {
                 >
                   <TechText
                     text={line}
-                    fontFamily="Manrope"
+                    fontFamily="Syne"
                     fontSize={67}
                     fontWeight={600}
                     align="left"
