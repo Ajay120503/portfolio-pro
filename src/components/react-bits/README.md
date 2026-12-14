@@ -35,3 +35,6 @@ Its root uses a block-styled span to fit inside the semantic hero heading; a
 screen-reader text equivalent preserves the heading content. The original headline
 wording is retained. Idle sweep, dragging, and click kicks are disabled in this
 placement; cursor-driven vector outlines remain enabled.
+
+FlexCarousel keyboard stepping uses the last rendered layout so image-size updates
+between animation frames cannot remap an arrow-key movement twice.

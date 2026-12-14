@@ -1,9 +1,9 @@
 @font-face {
-  font-family: "Syne";
+  font-family: "Michroma";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 400;
   font-display: swap;
-  src: url("/fonts/syne-latin-variable.woff2") format("woff2");
+  src: url("/fonts/michroma-latin-400.woff2") format("woff2");
 }
 @font-face {
   font-family: "Space Grotesk";
@@ -16,9 +16,10 @@
 @tailwind components;
 @tailwind utilities;
 :root {
-  --font-display: "Syne", sans-serif;
+  --font-display: "Michroma", sans-serif;
   --font-body: "Space Grotesk", sans-serif;
   font-family: var(--font-body);
+  letter-spacing: 0.015em;
   color: #edece8;
   background: #111210;
   font-synthesis: none;

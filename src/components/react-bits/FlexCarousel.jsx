@@ -1311,7 +1311,9 @@ const FlexCarousel = ({
     const onKeyDown = (e) => {
       const s = settingsRef.current;
       if (!s) return;
-      const m = metrics(s);
+      // Position and goal still use the last rendered layout until the next frame.
+      // Using freshly loaded image sizes here would remap the keyboard step twice.
+      const m = layout || metrics(s);
       if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         e.preventDefault();
         skipIntro();
