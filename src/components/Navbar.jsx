@@ -38,7 +38,7 @@ export default function Navbar() {
     <header className="site-header">
       <div className="nav-shell container">
         <a
-          className="wordmark"
+          className="wordmark nav-brand"
           href="#home"
           aria-label="Ajay Kandhare home"
           onClick={() => setOpen(false)}
@@ -62,7 +62,10 @@ export default function Navbar() {
           ))}
         </nav>
         <a href="#contact" className="nav-contact">
-          Let’s talk <ArrowUpRight size={16} />
+          <span>Let’s talk</span>
+          <span className="nav-contact-arrow">
+            <ArrowUpRight size={16} />
+          </span>
         </a>
         <button
           ref={toggle}

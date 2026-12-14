@@ -50,7 +50,21 @@ export default function Contact() {
           <span>GREAT THINGS START WITH A CONVERSATION</span>
         </Reveal>
         <div className="contact-grid">
-          <Reveal>
+          <Reveal className="contact-invitation">
+            <div className="invitation-top">
+              <span className="invitation-eyebrow">
+                A NOTE TO THE NEXT
+                <br />
+                GREAT COLLABORATION
+              </span>
+              <span className="invitation-stamp" aria-hidden="true">
+                LET’S
+                <br />
+                MAKE IT
+                <br />
+                <i>HAPPEN.</i>
+              </span>
+            </div>
             <span className="contact-star" aria-hidden="true">
               ✳
             </span>
@@ -96,8 +110,23 @@ export default function Contact() {
                 <Linkedin size={17} /> LinkedIn <ArrowUpRight size={15} />
               </a>
             </div>
+            <div className="invitation-footer">
+              <span>BUILT ON CONVERSATION.</span>
+              <span>↗</span>
+            </div>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="contact-message-card">
+            <div className="message-card-heading">
+              <div>
+                <span className="message-eyebrow">
+                  YOUR NEXT CHAPTER STARTS HERE
+                </span>
+                <h3>Leave a little hello.</h3>
+              </div>
+              <span className="message-icon" aria-hidden="true">
+                <ArrowUpRight size={24} />
+              </span>
+            </div>
             <form className="contact-form" onSubmit={submit}>
               <div className="form-row">
                 <label>

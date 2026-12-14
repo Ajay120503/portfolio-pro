@@ -1795,3 +1795,376 @@ body {
     left: 8px;
   }
 }
+
+/* Floating navigation dock and a two-part invitation to connect. */
+.site-header {
+  padding-top: 14px;
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+}
+.nav-shell {
+  position: relative;
+  width: min(1120px, calc(100% - 48px));
+  height: 76px;
+  padding: 9px 12px 9px 24px;
+  border: 1px solid #ffffff1f;
+  border-radius: 999px;
+  background: #191c16e8;
+  backdrop-filter: blur(22px);
+  box-shadow:
+    0 12px 36px #0003,
+    inset 0 1px 0 #ffffff05;
+  gap: 18px;
+}
+.nav-brand {
+  padding-right: 23px;
+  border-right: 1px solid #ffffff1a;
+  font-size: 31px;
+}
+.navigation {
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #ffffff0b;
+  border-radius: 999px;
+  background: #11140e70;
+}
+.navigation a {
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.navigation a:hover {
+  background: #ffffff08;
+}
+.navigation a[aria-current] {
+  color: #f5dbc6;
+  background: #eea16f16;
+  box-shadow: inset 0 0 0 1px #eea16f25;
+}
+.navigation a[aria-current]::after {
+  display: none;
+}
+.nav-contact {
+  border: 0;
+  background: var(--accent);
+  color: #191c16;
+  padding: 6px 6px 6px 19px;
+  border-radius: 999px;
+  gap: 17px;
+  min-height: 46px;
+}
+.nav-contact-arrow {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #11121015;
+}
+.nav-contact:hover {
+  background: #ffc098;
+}
+.contact-section {
+  background: transparent;
+  border: 0;
+}
+.contact-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+.contact-invitation {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 38px;
+  background: #e5ddcb;
+  color: #262b21;
+  border-radius: 24px 100px 24px 24px;
+  background-image: radial-gradient(#524b3512 0.6px, transparent 0.6px);
+  background-size: 6px 6px;
+}
+.invitation-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+.invitation-eyebrow {
+  font: 9px/1.8 monospace;
+  letter-spacing: 1.4px;
+  color: #656651;
+}
+.invitation-stamp {
+  border: 1px solid #7d775b80;
+  padding: 12px;
+  text-align: center;
+  font:
+    600 11px/1.3 Manrope,
+    sans-serif;
+  letter-spacing: 1px;
+  transform: rotate(9deg);
+  color: #616544;
+  margin-right: 15px;
+}
+.invitation-stamp i {
+  font:
+    italic 15px Georgia,
+    serif;
+  letter-spacing: 0;
+}
+.contact-invitation .contact-star {
+  font-size: 44px;
+  color: #69714c;
+  margin-bottom: 22px;
+}
+.contact-invitation h2 {
+  font-size: clamp(38px, 4vw, 54px);
+  letter-spacing: -2px;
+}
+.contact-invitation h2 .accent {
+  color: #727c48;
+}
+.contact-invitation p {
+  color: #646655;
+  font-size: 13px;
+  margin-top: 24px;
+}
+.contact-invitation .email-link {
+  gap: 8px;
+  padding-top: 24px;
+  margin-top: 28px;
+  border-top: 1px dashed #525b3e60;
+}
+.contact-invitation .email-link > a {
+  color: #2d3525;
+  border-color: #59654460;
+  font-size: clamp(12px, 1.35vw, 16px);
+  overflow-wrap: anywhere;
+}
+.contact-invitation .email-link button {
+  color: #485439;
+  min-width: 38px;
+  min-height: 42px;
+}
+.contact-invitation .copy-status {
+  color: #485439;
+  font-size: 10px;
+}
+.contact-invitation .contact-socials {
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.contact-invitation .contact-socials a {
+  color: #3b452e;
+  padding: 10px 13px;
+  border: 1px solid #59654430;
+  border-radius: 999px;
+  font-size: 11px;
+}
+.contact-invitation .contact-socials a:hover {
+  background: #69714c16;
+  border-color: #59654480;
+}
+.invitation-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 36px;
+  color: #74765e;
+  font: 8px monospace;
+  letter-spacing: 1.3px;
+}
+.invitation-footer > span:last-child {
+  font-size: 22px;
+}
+.contact-message-card {
+  padding: 34px;
+  min-width: 0;
+  background: linear-gradient(135deg, #20251ce6, #171a14eb);
+  border: 1px solid #ffffff1a;
+  border-radius: 24px 24px 64px 24px;
+}
+.message-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 26px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.message-eyebrow {
+  display: block;
+  font: 8px/1.6 monospace;
+  letter-spacing: 1.4px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.message-card-heading h3 {
+  font-size: 23px;
+  font-weight: 500;
+}
+.message-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #eea16f30;
+  border-radius: 50%;
+  color: var(--accent);
+}
+.contact-message-card .contact-form {
+  padding: 0;
+}
+.contact-message-card .contact-form label {
+  margin-bottom: 20px;
+}
+.contact-message-card .contact-form input,
+.contact-message-card .contact-form textarea {
+  border-radius: 9px;
+  background: #10130e80;
+  padding: 14px;
+}
+.contact-message-card .contact-form > .button {
+  border-radius: 999px;
+  padding-inline: 22px;
+}
+.contact-message-card .contact-form .form-status {
+  margin-top: 14px;
+  font-size: 10px;
+}
+@media (max-width: 1050px) {
+  .nav-shell {
+    width: calc(100% - 40px);
+    padding-left: 20px;
+    gap: 12px;
+  }
+  .navigation a {
+    padding-inline: 12px;
+  }
+  .nav-brand {
+    padding-right: 16px;
+  }
+  .contact-invitation,
+  .contact-message-card {
+    padding: 28px;
+  }
+  .contact-invitation .email-link > a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .site-header {
+    padding-top: 10px;
+  }
+  .nav-shell {
+    height: 64px;
+    width: calc(100% - 28px);
+    padding: 8px 10px 8px 20px;
+  }
+  .nav-brand {
+    border: 0;
+    padding: 0;
+    font-size: 29px;
+  }
+  .nav-contact,
+  .navigation {
+    display: none;
+  }
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #ffffff20;
+    border-radius: 50%;
+    background: #ffffff06;
+  }
+  .navigation.is-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    padding: 12px;
+    gap: 5px;
+    background: #1b1f17fa;
+    border: 1px solid #ffffff20;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px #0005;
+    backdrop-filter: blur(22px);
+  }
+  .navigation a {
+    padding: 14px 18px;
+    border-radius: 14px;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .contact-invitation {
+    min-height: 560px;
+    padding: 32px;
+  }
+  .contact-message-card {
+    padding: 30px;
+    border-bottom-right-radius: 44px;
+  }
+  .contact-invitation .email-link > a {
+    font-size: 15px;
+  }
+}
+@media (max-width: 520px) {
+  .contact-invitation {
+    padding: 26px;
+    min-height: 550px;
+    border-top-right-radius: 80px;
+  }
+  .invitation-top {
+    margin-bottom: 26px;
+  }
+  .invitation-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .invitation-stamp {
+    margin-right: 10px;
+    font-size: 10px;
+    padding: 9px;
+  }
+  .contact-invitation h2 {
+    font-size: 42px;
+  }
+  .contact-invitation .email-link > a {
+    font-size: 13px;
+  }
+  .contact-message-card {
+    padding: 25px;
+  }
+  .message-card-heading h3 {
+    font-size: 21px;
+  }
+  .message-eyebrow {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .contact-invitation .contact-socials {
+    gap: 8px;
+  }
+  .contact-invitation .contact-socials a {
+    padding-inline: 10px;
+  }
+  .contact-grid {
+    gap: 16px;
+  }
+}
