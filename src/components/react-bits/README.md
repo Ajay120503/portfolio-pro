@@ -60,10 +60,6 @@ the hero leaves view. Full-screen rendering caps idle frames and pixel density.
 
 Project gallery refresh (2026-12-14):
 
-- DepthCarousel: https://reactbits.dev/r/DepthCarousel-JS-CSS.json (GSAP).
-  Added custom card rendering, one-click project selection, keyboard opening,
-  a responsive card fit, and horizontal-only wheel capture so vertical page
-  scrolling remains available. Dragging does not open project details.
 - TargetCursor: https://reactbits.dev/r/TargetCursor-JS-CSS.json.
   Warm reticle brackets snap to interactive elements on fine-pointer devices.
   The styled native pointer remains visible, including inside native dialogs;
@@ -73,6 +69,11 @@ Project gallery refresh (2026-12-14):
   during initialization or when WebGL is unavailable. Native controls do not
   trigger the gallery's drag/select handlers.
 
-Both project galleries open the same full-screen native dialog, which provides
+The project gallery opens a full-screen native dialog, which provides
 focus containment, Escape-to-close, focus restoration, all project metadata, and
 external live/source links. The lanyard ignores gestures inside open dialogs.
+
+The duplicate Depth Carousel was removed along with its GSAP dependency. On
+screens up to 760px wide, the Flex gallery and both contact panels extend to the
+screen edges. Mobile preview sizing keeps project names and controls unobstructed;
+`verticalPosition` (default `0.5`) reserves space below the preview when needed.

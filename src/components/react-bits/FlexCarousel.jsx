@@ -313,6 +313,7 @@ const FlexCarousel = ({
   preset = "liquid",
   intro = "rise",
   cardHeight = 0.5,
+  verticalPosition = 0.5,
   gap = 12,
   radius = 0,
   fit = "natural",
@@ -363,6 +364,7 @@ const FlexCarousel = ({
     settingsRef.current = {
       intro,
       cardHeight,
+      verticalPosition,
       gap,
       radius,
       fit,
@@ -971,7 +973,7 @@ const FlexCarousel = ({
       const effects = introEffects();
 
       const homeX = width / 2;
-      const homeY = height / 2;
+      const homeY = height * clamp01(s.verticalPosition);
       const follow =
         s.followCursor &&
         pointer.over &&

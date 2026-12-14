@@ -9,27 +9,10 @@ test("desktop navigation, project filters, resume, and contact outcomes", async 
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Thoughtful code.",
   );
-  await expect(page.locator(".project-card")).toHaveCount(11);
-  await expect(page.locator(".project-card h3")).toHaveText([
-    "ShortJob",
-    "ApexGrid",
-    "Guardian Hub",
-    "Navshra Kathakala",
-    "Portfolio",
-    "CWF",
-    "Snippets Store",
-    "SecureVault",
-    "Fun Chat",
-    "Web HUB",
-    "Coder HUB",
-  ]);
-  const timestamps = await page
-    .locator(".project-date time")
-    .evaluateAll((elements) =>
-      elements.map((element) => Date.parse(element.dateTime)),
-    );
-  expect(timestamps.every(Number.isFinite)).toBe(true);
-  expect(timestamps).toEqual([...timestamps].sort((a, b) => b - a));
+  await expect(page.locator(".depth-carousel")).toHaveCount(0);
+  await expect(page.locator(".flex-carousel__live")).toContainText(
+    "ShortJob, 1 of 11",
+  );
   await expect(
     page.getByRole("heading", { name: "Kaksha", exact: true }),
   ).toHaveCount(0);
@@ -59,18 +42,10 @@ test("desktop navigation, project filters, resume, and contact outcomes", async 
   ];
   for (const [category, title, repo, live] of expectedProjects) {
     await page.getByRole("button", { name: category, exact: true }).click();
-    const card = page.locator(".project-card").filter({
-      has: page.locator("h3").filter({ hasText: new RegExp(`^${title}$`) }),
-    });
-    await expect(page.locator(".project-card")).toHaveCount(
-      category === "Real-time" ? 4 : 1,
-    );
-    await expect(card).toHaveCount(1);
-    await expect(card.locator("h3")).toHaveText(title);
-    await page
-      .getByRole("group", { name: "Depth carousel" })
-      .getByRole("button", { name: `Open ${title} details`, exact: true })
-      .click();
+    await expect(
+      page.getByRole("status").filter({ hasText: "Showing" }),
+    ).toHaveText(`Showing ${category === "Real-time" ? 4 : 1} of 11 projects`);
+    await page.locator(".gallery-open").click();
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     await expect(
@@ -93,7 +68,9 @@ test("desktop navigation, project filters, resume, and contact outcomes", async 
     await expect(dialog).toHaveCount(0);
   }
   await page.getByRole("button", { name: /All projects/ }).click();
-  await expect(page.locator(".project-card")).toHaveCount(11);
+  await expect(
+    page.getByRole("status").filter({ hasText: "Showing" }),
+  ).toHaveText("Showing 11 of 11 projects");
   await expect(page.getByRole("button", { name: /Explore all/ })).toHaveCount(
     0,
   );
@@ -298,7 +275,7 @@ test("hero retains a portrait badge when WebGL is unavailable", async ({
   await page.keyboard.press("Escape");
 });
 
-test("featured and depth projects open full-screen details on desktop and phones", async ({
+test("full-width mobile gallery and contact panels retain project details", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -354,11 +331,15 @@ test("featured and depth projects open full-screen details on desktop and phones
   await expect(featured).toBeFocused();
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    const depth = page.getByRole("group", { name: "Depth carousel" });
-    await depth.scrollIntoViewIfNeeded();
-    await depth
-      .getByRole("button", { name: "Open ShortJob details", exact: true })
-      .click();
+    await featured.scrollIntoViewIfNeeded();
+    if (width <= 760) {
+      const galleryBounds = await page
+        .locator(".project-carousel-stage")
+        .boundingBox();
+      expect(galleryBounds.x).toBeCloseTo(0, 1);
+      expect(galleryBounds.width).toBeCloseTo(width, 1);
+    }
+    await page.locator(".gallery-open").click();
     dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
     expect(await dialog.boundingBox()).toMatchObject({
@@ -372,8 +353,16 @@ test("featured and depth projects open full-screen details on desktop and phones
     ).toBe(true);
     await expect(
       dialog.getByRole("link", { name: "Visit live website" }),
-    ).toHaveAttribute("href", "https://short-job-3.vercel.app/");
+    ).toHaveAttribute("href", "https://apexgrid-beta.vercel.app/");
     await page.keyboard.press("Escape");
+    if (width <= 760) {
+      await page.locator("#contact").scrollIntoViewIfNeeded();
+      for (const selector of [".contact-invitation", ".contact-message-card"]) {
+        const bounds = await page.locator(selector).boundingBox();
+        expect(bounds.x).toBeCloseTo(0, 1);
+        expect(bounds.width).toBeCloseTo(width, 1);
+      }
+    }
     await expect
       .poll(() =>
         page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -381,23 +370,16 @@ test("featured and depth projects open full-screen details on desktop and phones
       .toBe(true);
   }
   await page.setViewportSize({ width: 1280, height: 900 });
-  const depth = page.getByRole("group", { name: "Depth carousel" });
-  await depth.scrollIntoViewIfNeeded();
-  await depth.getByRole("button", { name: "Next slide" }).click();
-  const activeCard = depth.getByRole("button", {
-    name: "Open ApexGrid details",
-    exact: true,
-  });
-  await expect(activeCard).toBeVisible();
-  const bounds = await activeCard.boundingBox();
+  await featured.scrollIntoViewIfNeeded();
+  const bounds = await featured.boundingBox();
   await page.mouse.move(
     bounds.x + bounds.width * 0.6,
-    bounds.y + bounds.height * 0.5,
+    bounds.y + bounds.height * 0.4,
   );
   await page.mouse.down();
   await page.mouse.move(
     bounds.x + bounds.width * 0.25,
-    bounds.y + bounds.height * 0.5,
+    bounds.y + bounds.height * 0.4,
     { steps: 12 },
   );
   await page.mouse.up();
