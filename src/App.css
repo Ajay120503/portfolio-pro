@@ -2204,7 +2204,8 @@ h2 {
 
 /* The hero portrait becomes a personal, draggable 3D developer badge. */
 .hero-lanyard {
-  height: 520px;
+  height: 600px;
+  width: 100%;
   overflow: hidden;
   padding: 0;
   position: relative;
@@ -2248,10 +2249,10 @@ h2 {
 .lanyard-loading,
 .lanyard-fallback {
   position: absolute;
-  height: 67%;
+  height: 79%;
   width: auto;
-  max-width: 70%;
-  top: 24%;
+  max-width: 84%;
+  top: 16%;
   left: 50%;
   transform: translateX(-50%) rotate(-5deg);
   object-fit: contain;
@@ -2263,18 +2264,18 @@ h2 {
 }
 @media (max-width: 1050px) {
   .hero-lanyard {
-    height: 480px;
+    height: 540px;
   }
 }
 @media (max-width: 760px) {
   .hero-lanyard {
-    height: 480px;
-    max-width: 440px;
+    height: clamp(480px, 128vw, 620px);
+    max-width: none;
   }
 }
 @media (max-width: 520px) {
   .hero-lanyard {
-    height: 440px;
+    height: clamp(460px, 128vw, 620px);
     margin-top: 28px;
   }
   .lanyard-caption {
@@ -2286,7 +2287,7 @@ h2 {
 .lanyard-canvas {
   opacity: 0;
 }
-.lanyard[data-ready="true"] .lanyard-canvas {
+.lanyard-canvas[data-ready="true"] {
   opacity: 1;
 }
 .lanyard-interaction-hint {

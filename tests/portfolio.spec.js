@@ -212,19 +212,33 @@ test("hero lanyard loads the personal badge and supports dragging", async ({
   const badge = page.getByRole("img", {
     name: /Ajay Kandhare’s draggable developer lanyard/,
   });
-  await expect(badge).toHaveAttribute("data-ready", "true");
-  const canvas = badge.locator("canvas");
+  await expect(badge).toHaveAttribute("data-ready", "true", { timeout: 15000 });
+  const canvas = page.locator(".lanyard-canvas--fullscreen");
   await expect(canvas).toBeVisible();
-  const box = await canvas.boundingBox();
+  const box = await badge.boundingBox();
+  const viewport = page.viewportSize();
+  await expect(canvas).toHaveCSS("pointer-events", "none");
+  expect(await canvas.boundingBox()).toMatchObject({
+    x: 0,
+    y: 0,
+    width: viewport.width,
+    height: viewport.height,
+  });
   await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.55);
   await page.mouse.down();
   await expect(canvas).toHaveCSS("cursor", "grabbing");
-  await page.mouse.move(box.x + box.width * 0.65, box.y + box.height * 0.45, {
-    steps: 12,
-  });
+  // The pointer travels beyond the hero column while the badge stays grabbed.
+  await page.mouse.move(100, 220, { steps: 20 });
+  await expect(canvas).toHaveCSS("cursor", "grabbing");
   await page.mouse.up();
   await expect(canvas).not.toHaveCSS("cursor", "grabbing");
   await expect(page.locator(".lanyard-interaction-hint")).toBeVisible();
+  await page
+    .locator(".navigation")
+    .getByRole("link", { name: "Contact", exact: true })
+    .click();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect(canvas).toBeHidden();
   expect(errors).toEqual([]);
 });
 

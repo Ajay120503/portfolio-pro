@@ -105,8 +105,10 @@ export default function Hero() {
                 frontImage="/lanyard/badge-front.webp"
                 backImage="/lanyard/badge-back.webp"
                 strapImage="/lanyard/strap.svg"
-                size={0.74}
-                strapLength={0.22}
+                size={0.79}
+                fullScreen
+                widthFill={0.84}
+                strapLength={0.12}
                 strapWidth={0.55}
                 cardColor="#252e20"
                 finish="matte"

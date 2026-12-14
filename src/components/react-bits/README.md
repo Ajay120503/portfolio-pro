@@ -48,3 +48,12 @@ upstream reduced-motion handling and pointer/touch physics are retained.
 Badge front/back artwork and strap are generated locally from the existing Ajay
 portrait by `node scripts/generate-lanyard.mjs`. Optimized WebP textures and an SVG
 strap live in public/lanyard. No external model or image requests are required.
+
+The hero uses a medium resting badge size. Lanyard's `widthFill` prop (default
+`0.72`) controls the maximum badge width relative to its home region; the hero uses
+`0.84`. With `fullScreen`, the transparent canvas is attached to the document body
+and fills the viewport, while its camera keeps the resting badge anchored to the
+hero. This allows dragging outside the hero without clipping. Pointer hit testing
+captures gestures on the badge only, leaving links, menus, forms, and scrolling
+available elsewhere. The badge follows the hero during scrolling and hides when
+the hero leaves view. Full-screen rendering caps idle frames and pixel density.
