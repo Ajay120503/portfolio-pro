@@ -1639,3 +1639,159 @@ body {
   text-align: center;
   font-size: 13px;
 }
+
+/* A focused hero refresh: interactive type and a personal portrait frame. */
+.hero-tech-heading {
+  margin-left: -5%;
+  width: 105%;
+}
+.hero-tech-line {
+  display: block;
+  height: clamp(62px, 6vw, 82px);
+}
+.hero-tech-line .tech-text {
+  display: block;
+}
+.hero-profile {
+  overflow: visible;
+  padding: 12px 32px 34px 28px;
+}
+.profile-frame {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #eea16f30;
+  border-radius: 110px 110px 16px 16px;
+  background: linear-gradient(150deg, #32382a, #20251d 60%, #181b15);
+  box-shadow: 12px 12px 0 #eea16f08;
+}
+.profile-topline {
+  position: absolute;
+  inset: 35px 35px auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+  color: #c6c9b9;
+  font: 8px monospace;
+  letter-spacing: 2px;
+}
+.profile-topline svg {
+  color: var(--accent);
+}
+.profile-monogram {
+  position: absolute;
+  top: 45px;
+  left: 22px;
+  font:
+    600 180px/1 Manrope,
+    sans-serif;
+  letter-spacing: -15px;
+  color: #eea16f0d;
+  pointer-events: none;
+}
+.profile-image-wrap {
+  position: absolute;
+  inset: 62px 0 75px;
+  background: radial-gradient(ellipse at 50% 90%, #eea16f18, transparent 70%);
+}
+.profile-portrait {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: saturate(0.8);
+  mask-image: linear-gradient(#000 88%, transparent);
+}
+.profile-caption {
+  position: absolute;
+  inset: auto 25px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #ffffff18;
+  padding-top: 16px;
+}
+.profile-caption-label {
+  display: block;
+  font: 7px monospace;
+  letter-spacing: 1.7px;
+  color: #a6ad98;
+  margin-bottom: 7px;
+}
+.profile-caption strong {
+  font:
+    500 clamp(17px, 1.7vw, 23px) Manrope,
+    sans-serif;
+  letter-spacing: -0.7px;
+}
+.profile-caption > svg {
+  color: var(--accent);
+}
+.profile-stack {
+  position: absolute;
+  left: 5px;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 17px;
+  background: #20231cee;
+  border: 1px solid #eea16f35;
+  border-radius: 6px;
+  font-size: 10px;
+  box-shadow: 0 8px 25px #0003;
+  transform: rotate(-3deg);
+}
+.profile-side-note {
+  position: absolute;
+  right: 4px;
+  top: 85px;
+  writing-mode: vertical-rl;
+  font: 7px monospace;
+  letter-spacing: 2px;
+  color: #9da58e;
+}
+@media (max-width: 1050px) {
+  .hero-tech-line {
+    height: 67px;
+  }
+  .profile-topline {
+    inset-inline: 24px;
+    font-size: 7px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-tech-heading {
+    max-width: 600px;
+  }
+  .hero-tech-line {
+    height: clamp(66px, 10vw, 82px);
+  }
+  .hero-profile {
+    padding: 8px 30px 30px 22px;
+    max-width: 400px;
+  }
+  .profile-caption strong {
+    font-size: 22px;
+  }
+}
+@media (max-width: 520px) {
+  .hero-tech-line {
+    height: 62px;
+  }
+  .hero-profile {
+    height: 410px;
+    margin-top: 32px;
+  }
+  .profile-frame {
+    border-radius: 100px 100px 14px 14px;
+  }
+  .profile-topline {
+    inset-inline: 28px;
+  }
+  .profile-stack {
+    left: 8px;
+  }
+}

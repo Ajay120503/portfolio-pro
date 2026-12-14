@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight, Code2, Github, Linkedin } from "lucide-react";
-import BlurText from "./react-bits/BlurText";
+import TechText from "./react-bits/TechText";
 import CurvedLoop from "./react-bits/CurvedLoop";
 import Reveal from "./Reveal";
 import portrait from "../assets/ajay.webp";
@@ -14,12 +14,34 @@ export default function Hero() {
               <span className="status-dot" /> FULL-STACK DEVELOPER
             </div>
           </Reveal>
-          <h1>
-            <BlurText text="Thoughtful code." delay={110} direction="bottom" />
-            <BlurText text="Meaningful" delay={110} direction="bottom" />
-            <span className="accent">
-              <BlurText text="experiences." delay={110} direction="bottom" />
+          <h1 className="hero-tech-heading">
+            <span className="sr-only">
+              Thoughtful code. Meaningful experiences.
             </span>
+            {["Thoughtful code.", "Meaningful", "experiences."].map(
+              (line, index) => (
+                <span
+                  key={line}
+                  className={`hero-tech-line ${index === 2 ? "accent" : ""}`}
+                  aria-hidden="true"
+                >
+                  <TechText
+                    text={line}
+                    fontFamily="Manrope"
+                    fontSize={67}
+                    fontWeight={600}
+                    align="left"
+                    accentColor="#eea16f"
+                    reveal="letter"
+                    sweep={false}
+                    labels={false}
+                    specks={6}
+                    draggable={false}
+                    clickKick={false}
+                  />
+                </span>
+              ),
+            )}
           </h1>
           <Reveal delay={0.15}>
             <p className="hero-intro">
@@ -62,37 +84,43 @@ export default function Hero() {
             </div>
           </Reveal>
         </div>
-        <Reveal className="hero-art" delay={0.2}>
-          <div className="art-grid" />
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <span className="art-plus plus-one">+</span>
-          <span className="art-plus plus-two">+</span>
-          <span className="art-coordinate">
-            CREATIVE MIND. DEVELOPER AT HEART.
-          </span>
-          <div className="portrait-halo" />
-          <img
-            className="hero-portrait"
-            src={portrait}
-            alt="Illustrated portrait of Ajay Kandhare"
-            width="462"
-            height="540"
-            fetchPriority="high"
-          />
-          <div className="floating-note note-code">
-            <Code2 size={19} />
-            <span>
-              Built with curiosity
-              <span className="note-muted">& a little too much coffee.</span>
+        <Reveal className="hero-art hero-profile" delay={0.2}>
+          <div className="profile-frame">
+            <div className="profile-topline">
+              <span>THE DEVELOPER</span>
+              <Code2 size={18} />
+            </div>
+            <span className="profile-monogram" aria-hidden="true">
+              ak.
             </span>
+            <div className="profile-image-wrap">
+              <img
+                className="profile-portrait"
+                src={portrait}
+                alt="Illustrated portrait of Ajay Kandhare"
+                width="462"
+                height="540"
+                fetchPriority="high"
+              />
+            </div>
+            <div className="profile-caption">
+              <div>
+                <span className="profile-caption-label">
+                  A MIND THAT BUILDS
+                </span>
+                <strong>
+                  Ajay Kandhare<span className="accent">.</span>
+                </strong>
+              </div>
+              <ArrowUpRight size={24} />
+            </div>
           </div>
-          <div className="floating-note note-stack">
+          <div className="profile-stack">
             <span className="status-dot" />
             <span>React · Node.js · PostgreSQL</span>
           </div>
-          <span className="art-caption">
-            AJAY KANDHARE <span>© {new Date().getFullYear()}</span>
+          <span className="profile-side-note">
+            THOUGHTFUL BY NATURE. DEVELOPER BY CRAFT.
           </span>
         </Reveal>
       </div>

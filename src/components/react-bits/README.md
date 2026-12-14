@@ -28,3 +28,10 @@ in locally generated cards; all toolkit images are served locally.
 CircularCarousel also accepts `minScale` (default `0`) to keep logo cards legible
 on narrow screens while allowing the sides of the ring to extend into the clipped
 viewport. FlexCarousel uses a scrollable image fallback when WebGL 2 is unavailable.
+
+Hero refresh: TechText is vendored from
+https://reactbits.dev/r/TechText-JS-CSS.json (2026-12-14), with no new dependencies.
+Its root uses a block-styled span to fit inside the semantic hero heading; a
+screen-reader text equivalent preserves the heading content. The original headline
+wording is retained. Idle sweep, dragging, and click kicks are disabled in this
+placement; cursor-driven vector outlines remain enabled.
