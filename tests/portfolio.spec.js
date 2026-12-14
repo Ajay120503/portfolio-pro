@@ -59,28 +59,38 @@ test("desktop navigation, project filters, resume, and contact outcomes", async 
   ];
   for (const [category, title, repo, live] of expectedProjects) {
     await page.getByRole("button", { name: category, exact: true }).click();
-    const card = page
-      .locator(".project-card")
-      .filter({ has: page.getByRole("heading", { name: title, exact: true }) });
+    const card = page.locator(".project-card").filter({
+      has: page.locator("h3").filter({ hasText: new RegExp(`^${title}$`) }),
+    });
     await expect(page.locator(".project-card")).toHaveCount(
       category === "Real-time" ? 4 : 1,
     );
     await expect(card).toHaveCount(1);
     await expect(card.locator("h3")).toHaveText(title);
+    await page
+      .getByRole("group", { name: "Depth carousel" })
+      .getByRole("button", { name: `Open ${title} details`, exact: true })
+      .click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
     await expect(
-      card.getByRole("link", { name: "View project", exact: true }),
+      dialog.getByRole("heading", { name: `${title}.`, exact: true }),
+    ).toBeVisible();
+    await expect(
+      dialog.getByRole("link", { name: "Visit live website" }),
     ).toHaveAttribute("href", live);
     await expect(
-      card.getByRole("link", { name: `View ${title} source on GitHub` }),
+      dialog.getByRole("link", { name: "Source code" }),
     ).toHaveAttribute("href", `https://github.com/Ajay120503/${repo}`);
-    await expect(card.locator("img")).toBeVisible();
     await expect
       .poll(() =>
-        card
-          .locator("img")
+        dialog
+          .locator(".dialog-project-preview img")
           .evaluate((image) => image.complete && image.naturalWidth > 0),
       )
       .toBe(true);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
   }
   await page.getByRole("button", { name: /All projects/ }).click();
   await expect(page.locator(".project-card")).toHaveCount(11);
@@ -123,9 +133,9 @@ test("mobile menu, reduced motion, and responsive overflow", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
   for (const width of [360, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 850 });
-    await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect
       .poll(() =>
@@ -270,4 +280,126 @@ test("hero retains a portrait badge when WebGL is unavailable", async ({
     .toBeTruthy();
   await expect(badge.locator("canvas")).toHaveCount(0);
   await expect(page.locator(".lanyard-interaction-hint")).toBeHidden();
+  const featuredFallback = page.locator(".flex-carousel-fallback");
+  await expect(
+    featuredFallback.getByRole("button", {
+      name: "Open ShortJob details",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await featuredFallback
+    .getByRole("button", { name: "Open ShortJob details", exact: true })
+    .click();
+  await expect(
+    page
+      .getByRole("dialog")
+      .getByRole("heading", { name: "ShortJob.", exact: true }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+});
+
+test("featured and depth projects open full-screen details on desktop and phones", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const featured = page.getByRole("region", { name: "Project image carousel" });
+  await featured.scrollIntoViewIfNeeded();
+  await page.locator(".gallery-open").hover();
+  await expect
+    .poll(() =>
+      page.locator(".target-cursor").evaluate((el) => Number(el.style.opacity)),
+    )
+    .toBeGreaterThan(0.5);
+  await expect(page.locator(".target-cursor__label")).toHaveText(
+    "OPEN CASE STUDY",
+  );
+  await expect(featured.locator(".flex-carousel__caption")).toBeVisible({
+    timeout: 15000,
+  });
+  await featured.getByRole("button", { name: "Next featured project" }).click();
+  await expect(featured.locator(".flex-carousel__live")).toContainText(
+    "ApexGrid",
+  );
+  // Blank space and images both open the current/pointed project without a second click.
+  await featured.click({ position: { x: 10, y: 10 } });
+  let dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(
+    dialog.getByRole("heading", { name: "ApexGrid.", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
+  for (let i = 0; i < 6; i++) await page.keyboard.press("Tab");
+  expect(
+    await page.evaluate(() =>
+      Boolean(document.activeElement.closest("dialog")),
+    ),
+  ).toBe(true);
+  expect(await dialog.boundingBox()).toMatchObject({
+    x: 0,
+    y: 0,
+    ...page.viewportSize(),
+  });
+  await dialog.getByRole("button", { name: "Next project details" }).click();
+  await expect(
+    dialog.getByRole("heading", { name: "Guardian Hub.", exact: true }),
+  ).toBeVisible();
+  await dialog.getByRole("button", { name: "Close project details" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+  await featured.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(featured).toBeFocused();
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const depth = page.getByRole("group", { name: "Depth carousel" });
+    await depth.scrollIntoViewIfNeeded();
+    await depth
+      .getByRole("button", { name: "Open ShortJob details", exact: true })
+      .click();
+    dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    expect(await dialog.boundingBox()).toMatchObject({
+      x: 0,
+      y: 0,
+      width,
+      height: 900,
+    });
+    expect(
+      await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBe(true);
+    await expect(
+      dialog.getByRole("link", { name: "Visit live website" }),
+    ).toHaveAttribute("href", "https://short-job-3.vercel.app/");
+    await page.keyboard.press("Escape");
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      )
+      .toBe(true);
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const depth = page.getByRole("group", { name: "Depth carousel" });
+  await depth.scrollIntoViewIfNeeded();
+  await depth.getByRole("button", { name: "Next slide" }).click();
+  const activeCard = depth.getByRole("button", {
+    name: "Open ApexGrid details",
+    exact: true,
+  });
+  await expect(activeCard).toBeVisible();
+  const bounds = await activeCard.boundingBox();
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.6,
+    bounds.y + bounds.height * 0.5,
+  );
+  await page.mouse.down();
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.25,
+    bounds.y + bounds.height * 0.5,
+    { steps: 12 },
+  );
+  await page.mouse.up();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });

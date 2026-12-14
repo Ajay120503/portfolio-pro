@@ -130,7 +130,12 @@ const BEND_PRESETS = {
   },
 };
 
-const FIT_ASPECT = { portrait: 0.75, square: 1, landscape: 4 / 3 };
+const FIT_ASPECT = {
+  portrait: 0.75,
+  square: 1,
+  landscape: 4 / 3,
+  widescreen: 16 / 9,
+};
 const TAPS = 12;
 const PIXEL_BUDGET = 4.5e6;
 const INTRO_DURATION = {
@@ -329,6 +334,8 @@ const FlexCarousel = ({
   captureWheel = true,
   onChange,
   onSelect,
+  selectOnClick = false,
+  controls = false,
   className = "",
   ariaLabel = "Project image carousel",
   style,
@@ -371,6 +378,7 @@ const FlexCarousel = ({
       followCursor: pick(followCursor, "followCursor"),
       squeeze,
       focusOnClick,
+      selectOnClick,
       autoplay,
       interval,
       captureWheel,
@@ -1148,6 +1156,7 @@ const FlexCarousel = ({
     };
 
     const onPointerDown = (e) => {
+      if (e.target.closest?.("button, a")) return;
       if (e.button !== undefined && e.button > 0) return;
       skipIntro();
       const [x, y] = localPoint(e);
@@ -1252,6 +1261,11 @@ const FlexCarousel = ({
       const hit = instances.find(
         (inst) => x >= inst.x0 && x <= inst.x1 && y >= inst.y0 && y <= inst.y1,
       );
+      if (s.selectOnClick) {
+        const index = hit?.index ?? Math.max(activeIndex, 0);
+        callbacksRef.current.onSelect?.(index, itemsRef.current[index]);
+        return;
+      }
       if (!hit) return;
       if (hit.index === activeIndex && Math.abs(goal - pos) < 2) {
         callbacksRef.current.onSelect?.(hit.index, itemsRef.current[hit.index]);
@@ -1309,6 +1323,7 @@ const FlexCarousel = ({
     };
 
     const onKeyDown = (e) => {
+      if (e.target !== container) return;
       const s = settingsRef.current;
       if (!s) return;
       // Position and goal still use the last rendered layout until the next frame.
@@ -1382,6 +1397,14 @@ const FlexCarousel = ({
         start();
       },
       setItems,
+      navigate: (delta) => {
+        const s = settingsRef.current;
+        if (!s) return;
+        skipIntro();
+        closeFocus();
+        interactedAt = performance.now();
+        step(layout || metrics(s), delta);
+      },
     };
 
     resize();
@@ -1427,16 +1450,46 @@ const FlexCarousel = ({
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
+      data-cursor-label="VIEW PROJECT"
       tabIndex={0}
     >
-      {graphicsUnavailable && (
+      {(graphicsUnavailable || !revealed) && (
         <div className="flex-carousel-fallback">
           {list.map((item) => (
-            <figure key={item.src}>
+            <button
+              type="button"
+              key={item.src}
+              onPointerDown={(event) => event.stopPropagation()}
+              onPointerUp={(event) => event.stopPropagation()}
+              onClick={() => onSelect?.(list.indexOf(item), item)}
+              aria-label={`Open ${item.title} details`}
+            >
               <img src={item.src} alt={item.alt || item.title} />
-              <figcaption>{item.title}</figcaption>
-            </figure>
+              <span>{item.title}</span>
+            </button>
           ))}
+        </div>
+      )}
+      {controls && !graphicsUnavailable && (
+        <div
+          className="flex-carousel-controls"
+          onPointerDown={(event) => event.stopPropagation()}
+          onPointerUp={(event) => event.stopPropagation()}
+        >
+          <button
+            type="button"
+            aria-label="Previous featured project"
+            onClick={() => engineRef.current?.navigate(-1)}
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            aria-label="Next featured project"
+            onClick={() => engineRef.current?.navigate(1)}
+          >
+            →
+          </button>
         </div>
       )}
       {captions && current && revealed && (

@@ -5,6 +5,7 @@ import {
   useSpring,
   useReducedMotion,
 } from "framer-motion";
+import TargetCursor from "./components/react-bits/TargetCursor";
 import CursorGrid from "./components/react-bits/CursorGrid";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -40,6 +41,19 @@ export default function App() {
           intro={false}
         />
       </div>
+      <TargetCursor
+        targetSelector="a, button, [role=button], .flex-carousel"
+        cursorColor="#eea16f"
+        cursorColorOnTarget="#ffbd8e"
+        size={26}
+        cornerSize={7}
+        thickness={1.3}
+        dotSize={0}
+        spinDuration={8}
+        blendMode="normal"
+        hideDefaultCursor={false}
+        parallaxOn={false}
+      />
       <Navbar />
       <main id="main">
         <Hero />

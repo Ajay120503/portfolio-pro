@@ -1447,7 +1447,8 @@ const Lanyard = ({
       suppressClick = false;
       if (!visible || !settingsRef.current.interactive || event.button > 0)
         return;
-      if (screenSpace && event.target.closest?.(".site-header")) return;
+      if (screenSpace && event.target.closest?.(".site-header, dialog[open]"))
+        return;
       toPointer(event);
       const hit = pickCard();
       if (!hit) return;
@@ -1477,7 +1478,11 @@ const Lanyard = ({
 
     const onPointerMove = (event) => {
       if (!settingsRef.current.interactive || (!visible && !sim.grab)) return;
-      if (screenSpace && !sim.grab && event.target.closest?.(".site-header")) {
+      if (
+        screenSpace &&
+        !sim.grab &&
+        event.target.closest?.(".site-header, dialog[open]")
+      ) {
         setCursor("");
         return;
       }
@@ -1519,7 +1524,8 @@ const Lanyard = ({
     };
 
     const onTouchStart = (event) => {
-      if (screenSpace && event.target.closest?.(".site-header")) return;
+      if (screenSpace && event.target.closest?.(".site-header, dialog[open]"))
+        return;
       if (!settingsRef.current.interactive || event.touches.length !== 1)
         return;
       toPointer(event.touches[0]);

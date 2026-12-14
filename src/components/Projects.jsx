@@ -1,22 +1,47 @@
-import { useRef, useState } from "react";
-import { ArrowUpRight, Github } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { projects } from "../data/projects";
 import FlexCarousel from "./react-bits/FlexCarousel";
+import DepthCarousel from "./react-bits/DepthCarousel";
+import ProjectDialog from "./ProjectDialog";
 import Reveal from "./Reveal";
-import SpotlightCard from "./react-bits/SpotlightCard";
 const filters = [
   "All projects",
   ...new Set(projects.map((project) => project.category)),
 ];
+const dateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
 export default function Projects() {
-  const detailsRef = useRef(null);
   const [filter, setFilter] = useState("All projects");
+  const [featured, setFeatured] = useState(0);
+  const [depthActive, setDepthActive] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const [width, setWidth] = useState(1000);
+  const containerRef = useRef(null);
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) =>
+      setWidth(entry.contentRect.width),
+    );
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
   const filtered = projects.filter(
-    (p) => filter === "All projects" || p.category === filter,
+    (project) => filter === "All projects" || project.category === filter,
   );
+  const images = filtered.map((project) => ({
+    src: project.image,
+    title: project.name,
+    alt: project.imageAlt,
+    subtitle: project.category,
+  }));
+  const openProject = (index) => setSelected(index);
   return (
     <section id="projects" className="section work-section">
-      <div className="container">
+      <div className="container" ref={containerRef}>
         <Reveal className="section-label">
           <span>02 / SELECTED WORK</span>
           <span>IDEAS, BROUGHT TO LIFE</span>
@@ -39,7 +64,8 @@ export default function Projects() {
               key={item}
               onClick={() => {
                 setFilter(item);
-                detailsRef.current?.scrollTo({ left: 0 });
+                setFeatured(0);
+                setDepthActive(0);
               }}
               aria-pressed={item === filter}
               className={filter === item ? "selected" : ""}
@@ -54,111 +80,138 @@ export default function Projects() {
         <p className="sr-only" role="status">
           Showing {filtered.length} of {projects.length} projects
         </p>
+        <div className="gallery-heading">
+          <div>
+            <span className="gallery-eyebrow">01 / THE VISUAL INDEX</span>
+            <h3>A first look.</h3>
+          </div>
+          <button
+            type="button"
+            className="gallery-open"
+            onClick={() => openProject(featured)}
+            data-cursor-label="OPEN CASE STUDY"
+          >
+            Open {filtered[featured]?.name || filtered[0].name}
+            <ArrowUpRight size={17} />
+          </button>
+        </div>
         <div className="project-carousel-stage">
           <FlexCarousel
             key={filter}
-            items={filtered.map((project) => ({
-              src: project.image,
-              title: project.name,
-              alt: project.imageAlt,
-              subtitle: project.category,
-            }))}
-            cardHeight={0.68}
-            gap={24}
-            radius={12}
+            items={images}
+            intro="none"
+            fit="widescreen"
+            cardHeight={width < 600 ? 0.48 : 0.58}
+            gap={width < 600 ? 16 : 28}
+            radius={14}
+            bend={0.08}
+            dispersion={0.08}
             captureWheel={false}
             focusOnClick={false}
-            onChange={(index) => {
-              const rail = detailsRef.current;
-              const card = rail?.children[index];
-              if (card)
-                rail.scrollTo({
-                  left: card.offsetLeft - rail.offsetLeft,
-                  behavior: "instant",
-                });
-            }}
+            selectOnClick
+            controls
+            onChange={setFeatured}
+            onSelect={openProject}
           />
         </div>
         <div className="carousel-instructions">
-          <span>DRAG TO EXPLORE</span>
-          <span>Focus & use ← → keys · Project details below</span>
+          <span>CLICK ANY PROJECT TO EXPLORE</span>
+          <span>Drag or use ← → keys</span>
         </div>
-        <div
-          className="project-grid project-detail-rail"
-          ref={detailsRef}
-          aria-label="Project details"
-        >
-          {filtered.map((project) => (
-            <div key={project.name}>
-              <SpotlightCard
-                className="project-card"
-                spotlightColor="rgba(240,139,82,0.08)"
-              >
-                <a
-                  className={`project-image project-color-${projects.indexOf(project) % 4}`}
-                  href={project.live}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Open ${project.name} live website`}
+        <div className="gallery-heading depth-gallery-heading">
+          <div>
+            <span className="gallery-eyebrow">02 / GO A LITTLE DEEPER</span>
+            <h3>Built, layer by layer.</h3>
+          </div>
+          <p>
+            {String(depthActive + 1).padStart(2, "0")} /{" "}
+            {String(filtered.length).padStart(2, "0")}
+          </p>
+        </div>
+        <div className="project-depth-stage">
+          <DepthCarousel
+            key={filter}
+            items={filtered.map((project) => ({
+              ...project,
+              title: project.name,
+            }))}
+            cardWidth={Math.min(540, width - 32)}
+            cardHeight={width < 600 ? 420 : 500}
+            depth={110}
+            spread={width < 600 ? 55 : 150}
+            tilt={18}
+            visibleCards={3}
+            falloff={0.14}
+            blur={1.2}
+            tint="#151a12"
+            radius={18}
+            showIndicators={false}
+            onChange={setDepthActive}
+            onItemClick={(_, index) => openProject(index)}
+            renderItem={(project) => (
+              <article className="project-card depth-project-card">
+                <div
+                  className={`project-image project-color-${projects.findIndex((item) => item.name === project.name) % 4}`}
                 >
                   <div className="project-image-top">
-                    <span>
-                      {project.category.toUpperCase()} / WEB APPLICATION
-                    </span>
-                    <ArrowUpRight size={20} />
+                    <span>{project.category.toUpperCase()}</span>
+                    <ArrowUpRight size={18} />
                   </div>
                   <img
                     src={project.image}
                     alt={project.imageAlt}
-                    style={{ objectFit: project.imageFit ?? "cover" }}
                     loading="lazy"
                     width="1440"
                     height="900"
+                    draggable={false}
+                    style={{ objectFit: project.imageFit ?? "cover" }}
                   />
-                </a>
+                </div>
                 <div className="project-body">
                   <div className="project-title">
                     <h3>{project.name}</h3>
-                    <span>
-                      {String(projects.indexOf(project) + 1).padStart(2, "0")}
-                    </span>
+                    <span>↗</span>
                   </div>
                   <p className="project-date">
                     Updated{" "}
                     <time dateTime={project.updatedAt}>
-                      {new Intl.DateTimeFormat("en-GB", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                        timeZone: "UTC",
-                      }).format(new Date(project.updatedAt))}
+                      {dateFormat.format(new Date(project.updatedAt))}
                     </time>
                   </p>
                   <p>{project.description}</p>
                   <div className="project-tags">
-                    {project.tech.map((tech) => (
+                    {project.tech.slice(0, 4).map((tech) => (
                       <span key={tech}>{tech}</span>
                     ))}
                   </div>
-                  <div className="project-links">
-                    <a href={project.live} target="_blank" rel="noreferrer">
-                      View project <ArrowUpRight size={16} />
-                    </a>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`View ${project.name} source on GitHub`}
-                    >
-                      <Github size={16} /> Source code
-                    </a>
+                  <div className="depth-card-cta">
+                    Explore project <ArrowUpRight size={17} />
                   </div>
                 </div>
-              </SpotlightCard>
-            </div>
-          ))}
+              </article>
+            )}
+          />
+          <span className="depth-gallery-status" aria-live="polite">
+            {filtered[depthActive]?.name || filtered[0].name}
+          </span>
         </div>
+        <p className="gallery-footnote">
+          Click a card for the full story. Swipe to discover the next build.
+        </p>
       </div>
+      {selected !== null && (
+        <ProjectDialog
+          project={filtered[selected]}
+          index={selected}
+          total={filtered.length}
+          onClose={() => setSelected(null)}
+          onNavigate={(delta) =>
+            setSelected(
+              (index) => (index + delta + filtered.length) % filtered.length,
+            )
+          }
+        />
+      )}
     </section>
   );
 }
