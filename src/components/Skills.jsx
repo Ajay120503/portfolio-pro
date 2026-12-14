@@ -1,4 +1,5 @@
 import { Braces, Database, PanelsTopLeft, Wrench } from "lucide-react";
+import CircularCarousel from "./react-bits/CircularCarousel";
 import Reveal from "./Reveal";
 import SpotlightCard from "./react-bits/SpotlightCard";
 const groups = [
@@ -39,6 +40,23 @@ const groups = [
     ["Git & GitHub", "Vite", "Vercel", "Netlify", "Docker", "AWS"],
   ],
 ];
+const toolkit = [
+  ["react", "React", "Component-driven interfaces"],
+  ["nextjs", "Next.js", "Full-stack React applications"],
+  ["javascript", "JavaScript", "The language of the web"],
+  ["typescript", "TypeScript", "Confidence through types"],
+  ["nodejs", "Node.js", "Reliable server-side systems"],
+  ["postgresql", "PostgreSQL", "Structured, dependable data"],
+  ["mongodb", "MongoDB", "Flexible document storage"],
+  ["tailwindcss", "Tailwind CSS", "Thoughtful, responsive styling"],
+  ["docker", "Docker", "Consistent environments"],
+  ["git", "Git", "A better way to collaborate"],
+].map(([slug, title, subtitle]) => ({
+  src: `/toolkit/${slug}-card.svg`,
+  title,
+  subtitle,
+  alt: `${title} logo`,
+}));
 export default function Skills() {
   return (
     <section id="skills" className="section container">
@@ -58,6 +76,25 @@ export default function Skills() {
           from a blank canvas to a working product.
         </p>
       </Reveal>
+      <div className="toolkit-stage">
+        <CircularCarousel
+          items={toolkit}
+          preset="cylinder"
+          cardWidth={200}
+          minScale={0.78}
+          aspectRatio={0.8333}
+          gap={30}
+          speed={7}
+          tilt={-7}
+          fadeColor="#111210"
+          captions
+          innerShade={0.85}
+        />
+      </div>
+      <div className="carousel-instructions">
+        <span>A STACK THAT COMES FULL CIRCLE</span>
+        <span>Drag to rotate · Focus & use ← → keys</span>
+      </div>
       <div className="skills-grid">
         {groups.map(([Icon, number, title, subtitle, tags], i) => (
           <Reveal key={title} delay={i * 0.06}>

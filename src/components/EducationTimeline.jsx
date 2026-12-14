@@ -47,14 +47,43 @@ export default function EducationTimeline() {
             <br />A commitment to keep learning.
           </p>
         </Reveal>
-        <div>
-          {education.map(([year, title, school, result, progress]) => (
-            <Reveal key={year} className="education-row">
-              <time>{year}</time>
-              <h3>{title}</h3>
-              <p>{school}</p>
-              {progress && <p>{progress}</p>}
-              <span className="education-result">{result}</span>
+        <div className="foundation-cards">
+          {education.map(([year, title, school, result, progress], index) => (
+            <Reveal
+              key={year}
+              className={`foundation-card ${index === 0 ? "foundation-current" : ""}`}
+              delay={index * 0.06}
+            >
+              <div className="foundation-card-top">
+                <span className="foundation-number">
+                  {String(education.length - index).padStart(2, "0")}
+                </span>
+                <time>{year}</time>
+              </div>
+              <div className="foundation-card-body">
+                <span className="foundation-level">
+                  {
+                    [
+                      "THE NEXT CHAPTER",
+                      "THE CORE",
+                      "THE EXPLORATION",
+                      "THE BEGINNING",
+                    ][index]
+                  }
+                </span>
+                <h3>{title}</h3>
+                <p>{school}</p>
+                {progress && (
+                  <p className="foundation-progress">
+                    <span className="status-dot" />
+                    {progress}
+                  </p>
+                )}
+              </div>
+              <div className="foundation-card-footer">
+                <span>{result}</span>
+                <GraduationCap size={19} />
+              </div>
             </Reveal>
           ))}
         </div>

@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, Code2, Github, Linkedin } from "lucide-react";
 import BlurText from "./react-bits/BlurText";
+import CurvedLoop from "./react-bits/CurvedLoop";
 import Reveal from "./Reveal";
 import portrait from "../assets/ajay.webp";
 import resume from "../Documents/RESUME.pdf";
@@ -105,12 +106,19 @@ export default function Hero() {
         <span>GOOD DESIGN. CLEAN CODE. REAL IMPACT.</span>
         <span className="tiny-star">✳</span>
       </Reveal>
-      <div className="tech-strip" aria-label="Core technologies">
-        <span>THE TOOLS BEHIND THE CRAFT</span>
-        <div>
-          React <i>✳</i> Node.js <i>✳</i> PostgreSQL <i>✳</i> JavaScript{" "}
-          <i>✳</i> Tailwind CSS
-        </div>
+      <div
+        className="craft-loop"
+        aria-label="The tools behind the craft: React, Node.js, PostgreSQL, JavaScript, Tailwind CSS"
+      >
+        <CurvedLoop
+          marqueeText="THE TOOLS BEHIND THE CRAFT ✳ REACT ✳ NODE.JS ✳ POSTGRESQL ✳ JAVASCRIPT ✳ TAILWIND CSS ✳"
+          speed={0.8}
+          curveAmount={110}
+          fontSize={46}
+          fontWeight={500}
+          pauseOnHover
+          edgeFade={0.08}
+        />
       </div>
     </section>
   );

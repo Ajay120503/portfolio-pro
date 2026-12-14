@@ -1,4 +1,5 @@
 import { ArrowUpRight, Code2, Fingerprint, Zap } from "lucide-react";
+import portrait from "../assets/ajay.webp";
 import Reveal from "./Reveal";
 import SpotlightCard from "./react-bits/SpotlightCard";
 export default function About() {
@@ -9,7 +10,27 @@ export default function About() {
         <span>A LITTLE CONTEXT</span>
       </Reveal>
       <div className="about-grid">
-        <Reveal>
+        <Reveal className="about-identity">
+          <div className="identity-topline">
+            <span>THE PERSON BEHIND THE PIXELS</span>
+            <span>01 — AK</span>
+          </div>
+          <div className="about-portrait-wrap">
+            <img
+              src={portrait}
+              alt="Ajay Kandhare"
+              width="462"
+              height="540"
+              loading="lazy"
+            />
+            <span className="identity-stamp">
+              THINK.
+              <br />
+              BUILD.
+              <br />
+              <i>REFINE.</i>
+            </span>
+          </div>
           <h2>
             A curious mind.
             <br />A builder’s <span className="serif accent">instinct.</span>
@@ -18,7 +39,10 @@ export default function About() {
             Ajay Kandhare <ArrowUpRight size={26} />
           </div>
         </Reveal>
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="about-story">
+          <span className="story-kicker">
+            <span className="status-dot" /> DRIVEN BY CURIOSITY
+          </span>
           <p className="large-copy">
             I’m a web developer who cares just as much about how a product feels
             as how it works.
@@ -34,6 +58,11 @@ export default function About() {
             security, responsiveness, and maintainability in mind from the very
             first line of code.
           </p>
+          <div className="about-code-note">
+            <span>01 / UNDERSTAND</span>
+            <span>02 / EXPERIMENT</span>
+            <span>03 / MAKE IT MATTER</span>
+          </div>
         </Reveal>
       </div>
       <div className="principles">

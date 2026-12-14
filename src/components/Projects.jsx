@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowUpRight, Github } from "lucide-react";
 import { projects } from "../data/projects";
+import FlexCarousel from "./react-bits/FlexCarousel";
 import Reveal from "./Reveal";
 import SpotlightCard from "./react-bits/SpotlightCard";
 const filters = [
@@ -8,6 +9,7 @@ const filters = [
   ...new Set(projects.map((project) => project.category)),
 ];
 export default function Projects() {
+  const detailsRef = useRef(null);
   const [filter, setFilter] = useState("All projects");
   const filtered = projects.filter(
     (p) => filter === "All projects" || p.category === filter,
@@ -35,7 +37,10 @@ export default function Projects() {
           {filters.map((item) => (
             <button
               key={item}
-              onClick={() => setFilter(item)}
+              onClick={() => {
+                setFilter(item);
+                detailsRef.current?.scrollTo({ left: 0 });
+              }}
               aria-pressed={item === filter}
               className={filter === item ? "selected" : ""}
             >
@@ -49,9 +54,42 @@ export default function Projects() {
         <p className="sr-only" role="status">
           Showing {filtered.length} of {projects.length} projects
         </p>
-        <div className="project-grid">
+        <div className="project-carousel-stage">
+          <FlexCarousel
+            key={filter}
+            items={filtered.map((project) => ({
+              src: project.image,
+              title: project.name,
+              alt: project.imageAlt,
+              subtitle: project.category,
+            }))}
+            cardHeight={0.68}
+            gap={24}
+            radius={12}
+            captureWheel={false}
+            focusOnClick={false}
+            onChange={(index) => {
+              const rail = detailsRef.current;
+              const card = rail?.children[index];
+              if (card)
+                rail.scrollTo({
+                  left: card.offsetLeft - rail.offsetLeft,
+                  behavior: "instant",
+                });
+            }}
+          />
+        </div>
+        <div className="carousel-instructions">
+          <span>DRAG TO EXPLORE</span>
+          <span>Focus & use ← → keys · Project details below</span>
+        </div>
+        <div
+          className="project-grid project-detail-rail"
+          ref={detailsRef}
+          aria-label="Project details"
+        >
           {filtered.map((project) => (
-            <Reveal key={project.name}>
+            <div key={project.name}>
               <SpotlightCard
                 className="project-card"
                 spotlightColor="rgba(240,139,82,0.08)"
@@ -117,7 +155,7 @@ export default function Projects() {
                   </div>
                 </div>
               </SpotlightCard>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

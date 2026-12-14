@@ -5,6 +5,7 @@ import {
   useSpring,
   useReducedMotion,
 } from "framer-motion";
+import CursorGrid from "./components/react-bits/CursorGrid";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -27,6 +28,18 @@ export default function App() {
         className="scroll-progress"
         style={{ scaleX: reduced ? scrollYProgress : progress }}
       />
+      <div className="portfolio-background" aria-hidden="true">
+        <CursorGrid
+          color="#eea16f"
+          gridColor="#b6b8a8"
+          cellSize={56}
+          gridOpacity={0.045}
+          fillOpacity={0.055}
+          maxOpacity={0.5}
+          dpr={1}
+          intro={false}
+        />
+      </div>
       <Navbar />
       <main id="main">
         <Hero />

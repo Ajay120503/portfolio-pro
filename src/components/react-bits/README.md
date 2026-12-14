@@ -8,3 +8,23 @@ Vendored from https://github.com/DavidHDev/react-bits on 2026-09-10.
 BlurText uses the existing Framer Motion dependency, semantic inline markup for headings, accessible text, and reduced-motion support. SpotlightCard styling is customized in App.css. The upstream license is preserved in LICENSE.md.
 
 Catalog: https://reactbits.dev/get-started/index
+
+Added from the official React Bits JavaScript/CSS registry on 2026-12-14:
+
+- FlexCarousel: https://reactbits.dev/r/FlexCarousel-JS-CSS.json (uses `ogl`)
+- CircularCarousel: https://reactbits.dev/r/CircularCarousel-JS-CSS.json
+- CurvedLoop: https://reactbits.dev/r/CurvedLoop-JS-CSS.json
+- CursorGrid: https://reactbits.dev/r/CursorGrid-JS-CSS.json
+
+These components retain upstream behavior, including keyboard/touch interactions,
+visibility-based animation pausing, and reduced-motion handling. Formatting follows
+this project. Carousel labels and WebGL fallback handling are adapted for this portfolio.
+Portfolio styles in App.css size them for desktop and full-width mobile layouts.
+
+Toolkit logo assets are vendored from Devicon v2.17.0 (https://github.com/devicons/devicon),
+with its license in public/toolkit/LICENSE. The `*-card.svg` artwork wraps those logos
+in locally generated cards; all toolkit images are served locally.
+
+CircularCarousel also accepts `minScale` (default `0`) to keep logo cards legible
+on narrow screens while allowing the sides of the ring to extend into the clipped
+viewport. FlexCarousel uses a scrollable image fallback when WebGL 2 is unavailable.

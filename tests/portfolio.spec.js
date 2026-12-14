@@ -127,11 +127,11 @@ test("mobile menu, reduced motion, and responsive overflow", async ({
     await page.setViewportSize({ width, height: 850 });
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBeTruthy();
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      )
+      .toBeTruthy();
   }
   await page.setViewportSize({ width: 390, height: 844 });
   const menu = page.getByRole("button", { name: /Open menu|Close menu/ });
@@ -152,4 +152,52 @@ test("mobile menu, reduced motion, and responsive overflow", async ({
       () => getComputedStyle(document.documentElement).scrollBehavior,
     ),
   ).toBe("auto");
+});
+
+test("React Bits galleries support keyboard exploration and full-width mobile cards", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const projects = page.getByRole("region", { name: "Project image carousel" });
+  await projects.scrollIntoViewIfNeeded();
+  await projects.focus();
+  await expect(projects.locator("canvas")).toBeVisible();
+  await expect(projects.locator(".flex-carousel__live")).toContainText(
+    "ShortJob",
+  );
+  await page.keyboard.press("ArrowRight");
+  await expect(projects.locator(".flex-carousel__live")).toContainText(
+    "ApexGrid",
+  );
+  const toolkit = page.getByRole("region", {
+    name: "Toolkit circular carousel",
+  });
+  await toolkit.scrollIntoViewIfNeeded();
+  await toolkit.focus();
+  await expect(toolkit.locator(".circular-carousel__live")).toContainText(
+    "React",
+  );
+  await page.keyboard.press("ArrowRight");
+  await expect(toolkit.locator(".circular-carousel__live")).toContainText(
+    "Next.js",
+  );
+  const logosLoaded = await toolkit
+    .locator(".circular-carousel__photo")
+    .evaluateAll((images) =>
+      images.every((image) => image.complete && image.naturalWidth > 0),
+    );
+  expect(logosLoaded).toBeTruthy();
+  for (const width of [320, 390, 520]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      )
+      .toBeTruthy();
+    const card = await page.locator(".foundation-card").first().boundingBox();
+    expect(card.width).toBeGreaterThanOrEqual(width - 34);
+    const skill = await page.locator(".skill-card").first().boundingBox();
+    expect(skill.width).toBeGreaterThanOrEqual(width - 34);
+  }
 });

@@ -1299,3 +1299,343 @@ h3 {
   font-size: 10px;
   margin-bottom: 12px;
 }
+
+/* Interactive craft: React Bits galleries, with readable content alongside. */
+.portfolio-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+body {
+  isolation: isolate;
+}
+.portfolio-background .cursor-grid {
+  height: 100%;
+}
+.craft-loop {
+  border-block: 1px solid var(--line);
+  margin-top: 20px;
+  overflow: hidden;
+  color: var(--accent);
+}
+.craft-loop .curved-loop-jacket {
+  min-height: 0;
+  height: clamp(100px, 12vw, 156px);
+}
+.craft-loop .curved-loop-svg {
+  min-width: 800px;
+  flex-shrink: 0;
+}
+.about-identity {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+  background: linear-gradient(140deg, #282b2080, #181916c9);
+  position: relative;
+  overflow: hidden;
+}
+.identity-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font: 8px monospace;
+  letter-spacing: 1.2px;
+}
+.about-portrait-wrap {
+  height: 245px;
+  position: relative;
+  margin: 22px 0;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse at 40% 90%, #eea16f20, transparent 65%);
+}
+.about-portrait-wrap img {
+  height: 100%;
+  width: 70%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: saturate(0.6);
+  mask-image: linear-gradient(#000 85%, transparent);
+}
+.identity-stamp {
+  position: absolute;
+  right: 0;
+  top: 45px;
+  font:
+    600 clamp(24px, 3vw, 40px)/1.05 Manrope,
+    sans-serif;
+  letter-spacing: -1.5px;
+  transform: rotate(-7deg);
+}
+.identity-stamp i {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: var(--accent);
+}
+.about-identity h2 {
+  font-size: clamp(30px, 3vw, 42px);
+}
+.about-identity .about-signature {
+  font-size: 18px;
+  margin-top: 22px;
+}
+.about-grid {
+  gap: 65px;
+  align-items: center;
+}
+.story-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+  font: 9px monospace;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+.about-code-note {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: #a8ad9b;
+  font: 8px monospace;
+}
+.project-carousel-stage {
+  height: clamp(320px, 43vw, 580px);
+  margin-inline: -30px;
+}
+.carousel-instructions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: var(--muted);
+  font: 9px/1.8 monospace;
+  letter-spacing: 1px;
+  padding: 18px 0 28px;
+}
+.carousel-instructions > span:first-child {
+  color: var(--accent);
+}
+.project-detail-rail {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  position: relative;
+  padding: 4px 2px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #eea16f66 transparent;
+}
+.project-detail-rail > div {
+  flex: 0 0 calc((100% - 24px) / 2);
+  scroll-snap-align: start;
+}
+.project-detail-rail .project-image {
+  display: block;
+}
+.project-detail-rail .project-image img {
+  aspect-ratio: 2.3;
+}
+.toolkit-stage {
+  height: 480px;
+  width: calc(100% + 60px);
+  margin-left: -30px;
+  background: radial-gradient(ellipse at center, #eea16f08, transparent 70%);
+}
+.skills-grid {
+  margin-top: 12px;
+}
+.skill-card {
+  background: #181916bd;
+}
+.education-section {
+  padding-top: 45px;
+}
+.education-grid {
+  grid-template-columns: 0.7fr 1.6fr;
+  gap: 60px;
+  align-items: start;
+}
+.education-grid > div:first-child {
+  position: sticky;
+  top: 140px;
+}
+.foundation-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.foundation-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  background: #181916db;
+  min-width: 0;
+}
+.foundation-current {
+  background: linear-gradient(140deg, #eea16f16, #181916);
+  border-color: #eea16f55;
+}
+.foundation-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 38px;
+}
+.foundation-number {
+  color: #eea16f55;
+  font:
+    italic 48px/1 Georgia,
+    serif;
+}
+.foundation-card time {
+  color: #b6baa9;
+  font: 9px monospace;
+}
+.foundation-level {
+  color: var(--accent);
+  font: 8px monospace;
+  letter-spacing: 1.8px;
+}
+.foundation-card h3 {
+  font-size: 20px;
+  margin: 12px 0;
+}
+.foundation-card p {
+  font-size: 12px;
+}
+.foundation-card .foundation-progress {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 10px;
+  margin-top: 16px;
+}
+.foundation-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+  font: 11px monospace;
+}
+.foundation-card-body {
+  padding-bottom: 28px;
+  flex: 1;
+}
+@media (max-width: 1050px) {
+  .about-grid {
+    gap: 35px;
+  }
+  .education-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .education-grid > div:first-child {
+    position: static;
+  }
+}
+@media (max-width: 760px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .toolkit-stage {
+    height: 410px;
+    width: calc(100% + 32px);
+    margin-left: -16px;
+  }
+  .project-carousel-stage {
+    height: 340px;
+    margin-inline: -16px;
+  }
+  .project-detail-rail > div {
+    flex-basis: 100%;
+  }
+  .carousel-instructions {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+  .carousel-instructions > span:last-child {
+    text-align: right;
+  }
+}
+@media (max-width: 520px) {
+  .container {
+    width: 100%;
+    padding-inline: 16px;
+  }
+  .about-identity {
+    padding: 22px;
+  }
+  .about-portrait-wrap {
+    height: 235px;
+  }
+  .identity-stamp {
+    font-size: 35px;
+  }
+  .foundation-cards,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  .foundation-card {
+    padding: 24px;
+    width: 100%;
+  }
+  .foundation-card-top {
+    margin-bottom: 25px;
+  }
+  .skill-card {
+    padding: 24px;
+  }
+  .skill-card p {
+    min-height: 0;
+    font-size: 12px;
+  }
+  .skill-tags > span {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+  .skill-top {
+    margin-bottom: 22px;
+  }
+  .toolkit-stage {
+    height: 375px;
+  }
+  .project-carousel-stage {
+    height: 300px;
+  }
+  .section-heading h2 {
+    overflow-wrap: anywhere;
+  }
+}
+.flex-carousel-fallback {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  height: 100%;
+  align-items: center;
+  scroll-snap-type: x mandatory;
+}
+.flex-carousel-fallback figure {
+  margin: 0;
+  flex: 0 0 85%;
+  scroll-snap-align: center;
+}
+.flex-carousel-fallback img {
+  width: 100%;
+  border-radius: 12px;
+}
+.flex-carousel-fallback figcaption {
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+}
