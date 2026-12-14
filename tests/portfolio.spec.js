@@ -201,3 +201,59 @@ test("React Bits galleries support keyboard exploration and full-width mobile ca
     expect(skill.width).toBeGreaterThanOrEqual(width - 34);
   }
 });
+
+test("hero lanyard loads the personal badge and supports dragging", async ({
+  page,
+}) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const badge = page.getByRole("img", {
+    name: /Ajay Kandhare’s draggable developer lanyard/,
+  });
+  await expect(badge).toHaveAttribute("data-ready", "true");
+  const canvas = badge.locator("canvas");
+  await expect(canvas).toBeVisible();
+  const box = await canvas.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.55);
+  await page.mouse.down();
+  await expect(canvas).toHaveCSS("cursor", "grabbing");
+  await page.mouse.move(box.x + box.width * 0.65, box.y + box.height * 0.45, {
+    steps: 12,
+  });
+  await page.mouse.up();
+  await expect(canvas).not.toHaveCSS("cursor", "grabbing");
+  await expect(page.locator(".lanyard-interaction-hint")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("hero retains a portrait badge when WebGL is unavailable", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      if (
+        type === "webgl" ||
+        type === "webgl2" ||
+        type === "experimental-webgl"
+      )
+        return null;
+      return original.call(this, type, ...args);
+    };
+  });
+  await page.goto("/");
+  const badge = page.getByRole("img", {
+    name: /Ajay Kandhare’s draggable developer lanyard/,
+  });
+  const fallback = badge.locator(".lanyard-fallback");
+  await expect(fallback).toBeVisible();
+  await expect
+    .poll(() =>
+      fallback.evaluate((image) => image.complete && image.naturalWidth > 0),
+    )
+    .toBeTruthy();
+  await expect(badge.locator("canvas")).toHaveCount(0);
+  await expect(page.locator(".lanyard-interaction-hint")).toBeHidden();
+});

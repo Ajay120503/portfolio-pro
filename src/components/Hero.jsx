@@ -1,9 +1,11 @@
-import { ArrowDown, ArrowUpRight, Code2, Github, Linkedin } from "lucide-react";
+import { lazy, Suspense } from "react";
+import { ArrowDown, ArrowUpRight, Github, Linkedin } from "lucide-react";
 import TechText from "./react-bits/TechText";
 import CurvedLoop from "./react-bits/CurvedLoop";
 import Reveal from "./Reveal";
-import portrait from "../assets/ajay.webp";
 import resume from "../Documents/RESUME.pdf";
+const Lanyard = lazy(() => import("./react-bits/Lanyard"));
+
 export default function Hero() {
   return (
     <section id="home" className="hero container">
@@ -85,44 +87,45 @@ export default function Hero() {
             </div>
           </Reveal>
         </div>
-        <Reveal className="hero-art hero-profile" delay={0.2}>
-          <div className="profile-frame">
-            <div className="profile-topline">
-              <span>THE DEVELOPER</span>
-              <Code2 size={18} />
-            </div>
-            <span className="profile-monogram" aria-hidden="true">
-              ak.
-            </span>
-            <div className="profile-image-wrap">
-              <img
-                className="profile-portrait"
-                src={portrait}
-                alt="Illustrated portrait of Ajay Kandhare"
-                width="462"
-                height="540"
-                fetchPriority="high"
-              />
-            </div>
-            <div className="profile-caption">
-              <div>
-                <span className="profile-caption-label">
-                  A MIND THAT BUILDS
-                </span>
-                <strong>
-                  Ajay Kandhare<span className="accent">.</span>
-                </strong>
-              </div>
-              <ArrowUpRight size={24} />
-            </div>
-          </div>
-          <div className="profile-stack">
+        <Reveal className="hero-art hero-lanyard" delay={0.2}>
+          <div className="lanyard-topline">
+            <span>THE DEVELOPER / 01</span>
             <span className="status-dot" />
-            <span>React · Node.js · PostgreSQL</span>
           </div>
-          <span className="profile-side-note">
-            THOUGHTFUL BY NATURE. DEVELOPER BY CRAFT.
-          </span>
+          <div className="lanyard-stage">
+            <Suspense
+              fallback={
+                <img
+                  className="lanyard-loading"
+                  src="/lanyard/badge-front.webp"
+                  alt="Ajay Kandhare’s developer badge"
+                />
+              }
+            >
+              <Lanyard
+                frontImage="/lanyard/badge-front.webp"
+                backImage="/lanyard/badge-back.webp"
+                strapImage="/lanyard/strap.svg"
+                size={0.74}
+                strapLength={0.22}
+                strapWidth={0.55}
+                cardColor="#252e20"
+                finish="matte"
+                cornerRadius={0.15}
+                damping={0.7}
+                elasticity={0.35}
+                breeze={0.08}
+                ariaLabel="Ajay Kandhare’s draggable developer lanyard badge. Portrait on the front, developer details on the back."
+              />
+            </Suspense>
+          </div>
+          <div className="lanyard-caption">
+            <span>AJAY KANDHARE</span>
+            <span className="lanyard-interaction-hint">
+              Drag to swing · Tap to flip
+            </span>
+            <span className="lanyard-static-hint">FULL-STACK DEVELOPER</span>
+          </div>
         </Reveal>
       </div>
       <Reveal className="hero-bottom">

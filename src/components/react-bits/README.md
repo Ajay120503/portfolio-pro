@@ -38,3 +38,13 @@ placement; cursor-driven vector outlines remain enabled.
 
 FlexCarousel keyboard stepping uses the last rendered layout so image-size updates
 between animation frames cannot remap an arrow-key movement twice.
+
+Lanyard is vendored from https://reactbits.dev/r/Lanyard-JS-CSS.json (2026-12-14),
+using Three.js. The hero loads it lazily, with a static badge while loading or when
+WebGL is unavailable. A ready marker waits for the personal textures to load before
+showing the canvas. The accessible label describes the portrait and reverse side;
+upstream reduced-motion handling and pointer/touch physics are retained.
+
+Badge front/back artwork and strap are generated locally from the existing Ajay
+portrait by `node scripts/generate-lanyard.mjs`. Optimized WebP textures and an SVG
+strap live in public/lanyard. No external model or image requests are required.

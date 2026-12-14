@@ -2275,3 +2275,100 @@ h3 {
     font-size: 20px;
   }
 }
+
+/* The hero portrait becomes a personal, draggable 3D developer badge. */
+.hero-lanyard {
+  height: 520px;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 60%, #eea16f0d, transparent 68%);
+}
+.lanyard-stage {
+  position: absolute;
+  inset: 0 0 32px;
+}
+.lanyard-topline {
+  position: absolute;
+  top: 14px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font: 8px monospace;
+  letter-spacing: 1.8px;
+  z-index: 1;
+  pointer-events: none;
+}
+.lanyard-caption {
+  position: absolute;
+  bottom: 7px;
+  left: 15px;
+  right: 15px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 8px/1.6 monospace;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+.lanyard-caption > span:first-child {
+  color: var(--accent);
+}
+.lanyard-loading,
+.lanyard-fallback {
+  position: absolute;
+  height: 67%;
+  width: auto;
+  max-width: 70%;
+  top: 24%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-5deg);
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px #0005;
+}
+.lanyard[data-ready="true"] .lanyard-fallback {
+  display: none;
+}
+@media (max-width: 1050px) {
+  .hero-lanyard {
+    height: 480px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-lanyard {
+    height: 480px;
+    max-width: 440px;
+  }
+}
+@media (max-width: 520px) {
+  .hero-lanyard {
+    height: 440px;
+    margin-top: 28px;
+  }
+  .lanyard-caption {
+    font-size: 7px;
+    letter-spacing: 0.4px;
+  }
+}
+
+.lanyard-canvas {
+  opacity: 0;
+}
+.lanyard[data-ready="true"] .lanyard-canvas {
+  opacity: 1;
+}
+.lanyard-interaction-hint {
+  display: none;
+}
+.hero-lanyard:has(.lanyard[data-ready="true"]) .lanyard-interaction-hint {
+  display: inline;
+}
+.hero-lanyard:has(.lanyard[data-ready="true"]) .lanyard-static-hint {
+  display: none;
+}
