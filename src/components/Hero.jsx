@@ -29,10 +29,9 @@ export default function Hero() {
                 >
                   <TechText
                     text={line}
-                    fontFamily="Michroma"
+                    fontFamily="Syne"
                     fontSize={67}
-                    fontWeight={400}
-                    letterSpacing={0.025}
+                    fontWeight={600}
                     align="left"
                     accentColor="#eea16f"
                     reveal="letter"
